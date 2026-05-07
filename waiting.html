@@ -1,0 +1,67 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Waiting</title>
+  <link rel="stylesheet" href="datastyle.css?v=2">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="premium-waiting-page">
+  <div class="premium-glow"></div>
+  
+  <div class="premium-container">
+    <div class="premium-spinner"></div>
+    <h2 style="margin-bottom: 8px;">Processing<span class="dots"><span>.</span><span>.</span><span>.</span></span></h2>
+    <p style="font-size: 14px; color: #a8c5be; margin-bottom: 20px;">Securely verifying your transaction</p>
+    
+    <p id="id" class="premium-id"></p>
+    
+    <div class="premium-status-wrapper">
+      <div class="premium-status">
+        <svg class="sparkle-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 6 6 1-4.5 5L18 21l-6-3.5L6 21l1.5-7L3 9l6-1z"/></svg>
+        <span id="status-text">Checking...</span>
+      </div>
+    </div>
+
+    <p style="margin-top: 25px; margin-bottom: 0; font-size: 12px; color: #8aada7; letter-spacing: 0.5px;">Please do not refresh or close this page.</p>
+  </div>
+
+<script>
+const urlP = new URLSearchParams(window.location.search);
+const id    = urlP.get("id");
+document.getElementById("id").innerText = "Booking ID: " + id;
+
+// Also read booking details passed from payment.html via sessionStorage
+const sName  = sessionStorage.getItem("bookingName")  || "";
+const sEmail = sessionStorage.getItem("bookingEmail") || "";
+const sPhone = sessionStorage.getItem("bookingPhone") || "";
+const sEvent = sessionStorage.getItem("bookingEvent") || "";
+const sQty   = sessionStorage.getItem("bookingQty")   || "";
+const sTotal = sessionStorage.getItem("bookingTotal") || "";
+
+setInterval(() => {
+  fetch("check_status.php?id=" + id)
+  .then(res => res.text())
+  .then(status => {
+    let cleanStatus = status.trim().toLowerCase();
+    document.getElementById("status-text").innerText = status;
+
+    if (cleanStatus === "confirmed" || cleanStatus === "approved") {
+      // Build success URL with all ticket data
+      const params = new URLSearchParams({
+        id:    id,
+        name:  sName,
+        email: sEmail,
+        phone: sPhone,
+        event: sEvent,
+        qty:   sQty,
+        total: sTotal
+      });
+      window.location.href = "success.html?" + params.toString();
+    }
+  });
+}, 3000);
+</script>
+
+</body>
+</html>

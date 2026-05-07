@@ -1,0 +1,514 @@
+﻿<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <title>EventHub</title>
+  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="top-header">
+
+    <a href="index.html" class="logo">
+      <img src="your-logo.png" alt="logo">
+      <span>EVENTHUB</span>
+    </a>
+
+    <a href="booking-ticket.html" class="btn-primary center-btn">
+      BOOK NOW
+    </a>
+
+    <div class="menu-icon" onclick="openSidebar()">☰</div>
+
+  </header>
+
+  <!-- SIDEBAR -->
+  <div id="sidebar" class="sidebar">
+    <span class="close-btn" onclick="closeSidebar()">×</span>
+
+    <a href="index.html">Home</a>
+    <a href="events.html">Events</a>
+    <a href="packages.html">Packages</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="booking-ticket.html">Booking</a>
+    <a href="contact.html">Contact</a>
+    <a href="login.html">Logout</a>
+  </div>
+
+  <!-- HERO SECTION -->
+  <section class="hero"
+    style="position: relative; height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; overflow: hidden; margin-top: 0;">
+
+    <!-- 🎥 VIDEO BACKGROUND -->
+    <video class="hero-video" autoplay muted loop playsinline
+      style="position: absolute; width: 100%; height: 100%; object-fit: cover; z-index: -2;">
+      <source src="videos/bg-video.mp4" type="video/mp4">
+    </video>
+
+    <!-- 🌑 OVERLAY -->
+    <div class="hero-overlay"
+      style="position: absolute; width: 100%; height: 100%; background: linear-gradient(to bottom, rgba(13, 33, 25, 0.55) 0%, rgba(9, 22, 17, 0.92) 100%); z-index: -1;">
+    </div>
+
+    <div class="hero-content"
+      style="position: relative; z-index: 1; max-width: 900px; padding: 0 20px; animation: fadeIn 1s ease-out;">
+      <div
+        style="display: inline-block; padding: 6px 16px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 30px; font-size: 13px; color: #116466; font-weight: 600; letter-spacing: 1px; margin-bottom: 25px; backdrop-filter: blur(5px);">
+        PREMIUM EVENT MANAGEMENT</div>
+      <h1
+        style="font-size: 64px; font-weight: 800; line-height: 1.1; margin-bottom: 20px; text-shadow: 0 10px 30px rgba(0,0,0,0.5); background: linear-gradient(to right, #fff, #a8c5be); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+        PLAN, MANAGE & <br>CELEBRATE <span
+          style="color: transparent; background: linear-gradient(135deg, #D9B08C, #116466); -webkit-background-clip: text;">EVENTS</span>
+      </h1>
+      <p
+        style="font-size: 20px; color: #D1E8E2; margin-bottom: 40px; font-weight: 400; max-width: 700px; margin-left: auto; margin-right: auto;">
+        Book venues, manage guests, coordinate vendors — and keep everything in one seamlessly integrated platform.
+      </p>
+
+      <div class="hero-buttons" style="display: flex; gap: 20px; justify-content: center;">
+        <a href="events.html" class="btn-primary"
+          style="padding: 15px 35px; border-radius: 30px; font-size: 16px; font-weight: 600; background: linear-gradient(135deg, #D9B08C, #116466); border: none; box-shadow: 0 10px 25px rgba(17, 100, 102, 0.4); transition: all 0.3s ease;">EXPLORE
+          EVENTS</a>
+        <a href="contact.html" class="btn-secondary"
+          style="padding: 15px 35px; border-radius: 30px; font-size: 16px; font-weight: 600; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); transition: all 0.3s ease;">CONTACT
+          US</a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ABOUT -->
+  <section class="about"
+    style="padding: 100px 20px; text-align: center; background: linear-gradient(160deg, #0c1a15 0%, #0f1f18 50%, #0a1812 100%); font-family: 'Poppins', sans-serif;">
+
+    <p class="small-title"
+      style="color: #116466; font-weight: 600; letter-spacing: 3px; font-size: 14px; margin-bottom: 15px;">ABOUT
+      EVENTHUB</p>
+    <h2 style="font-size: 42px; margin-bottom: 30px; color: #ffffff; font-weight: 700;">YOUR COMPLETE EVENT PLANNING
+      PARTNER</h2>
+
+    <p class="about-text"
+      style="max-width: 800px; margin: 0 auto 15px; color: #a8c5be; line-height: 1.8; font-size: 18px;">
+      EventHub is built to make planning simple — from small family functions to large corporate shows. We handle the
+      complex details behind the scenes so you can focus on the experience.
+    </p>
+
+    <h3 style="margin-top: 60px; font-size: 28px; color: #f8fafc; margin-bottom: 40px; font-weight: 600;">WHAT WE OFFER
+    </h3>
+
+    <div class="features"
+      style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto; padding: 0 20px;">
+
+      <div class="feature-box"
+        style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 20px; padding: 30px; text-align: left; transition: all 0.3s ease; backdrop-filter: blur(10px);">
+        <div
+          style="width: 50px; height: 50px; border-radius: 12px; background: linear-gradient(135deg, rgba(217, 176, 140, 0.2), rgba(17, 100, 102, 0.2)); display: flex; align-items: center; justify-content: center; font-size: 20px; color: #116466; margin-bottom: 20px; border: 1px solid rgba(17, 100, 102, 0.2);">
+          ⚡</div>
+        <b style="display: block; color: #fff; font-size: 20px; margin-bottom: 10px; font-weight: 600;">Quick
+          Booking</b>
+        <span style="color: #a8c5be; font-size: 15px; line-height: 1.6;">Compare packages and book instantly without
+          endless email chains or confusion.</span>
+      </div>
+
+      <div class="feature-box"
+        style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 20px; padding: 30px; text-align: left; transition: all 0.3s ease; backdrop-filter: blur(10px);">
+        <div
+          style="width: 50px; height: 50px; border-radius: 12px; background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(239, 68, 68, 0.2)); display: flex; align-items: center; justify-content: center; font-size: 20px; color: #f59e0b; margin-bottom: 20px; border: 1px solid rgba(245, 158, 11, 0.2);">
+          ✨</div>
+        <b style="display: block; color: #fff; font-size: 20px; margin-bottom: 10px; font-weight: 600;">Custom
+          Packages</b>
+        <span style="color: #a8c5be; font-size: 15px; line-height: 1.6;">Flexible options tailored precisely to your
+          specific budget, style, and requirements.</span>
+      </div>
+
+      <div class="feature-box"
+        style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 20px; padding: 30px; text-align: left; transition: all 0.3s ease; backdrop-filter: blur(10px);">
+        <div
+          style="width: 50px; height: 50px; border-radius: 12px; background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(52, 211, 153, 0.2)); display: flex; align-items: center; justify-content: center; font-size: 20px; color: #10b981; margin-bottom: 20px; border: 1px solid rgba(16, 185, 129, 0.2);">
+          👥</div>
+        <b style="display: block; color: #fff; font-size: 20px; margin-bottom: 10px; font-weight: 600;">Guest
+          Management</b>
+        <span style="color: #a8c5be; font-size: 15px; line-height: 1.6;">Track RSVPs, manage seating charts, and keep
+          your event timeline running flawlessly.</span>
+      </div>
+
+      <div class="feature-box"
+        style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 20px; padding: 30px; text-align: left; transition: all 0.3s ease; backdrop-filter: blur(10px);">
+        <div
+          style="width: 50px; height: 50px; border-radius: 12px; background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(168, 85, 247, 0.2)); display: flex; align-items: center; justify-content: center; font-size: 20px; color: #D9B08C; margin-bottom: 20px; border: 1px solid rgba(139, 92, 246, 0.2);">
+          🎭</div>
+        <b style="display: block; color: #fff; font-size: 20px; margin-bottom: 10px; font-weight: 600;">Vendor
+          Coordination</b>
+        <span style="color: #a8c5be; font-size: 15px; line-height: 1.6;">We handle the decorators, caterers, musicians,
+          and photographers seamlessly.</span>
+      </div>
+
+      <div class="feature-box"
+        style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 20px; padding: 30px; text-align: left; transition: all 0.3s ease; backdrop-filter: blur(10px);">
+        <div
+          style="width: 50px; height: 50px; border-radius: 12px; background: linear-gradient(135deg, rgba(236, 72, 153, 0.2), rgba(244, 63, 94, 0.2)); display: flex; align-items: center; justify-content: center; font-size: 20px; color: #ec4899; margin-bottom: 20px; border: 1px solid rgba(236, 72, 153, 0.2);">
+          🏃‍♂️</div>
+        <b style="display: block; color: #fff; font-size: 20px; margin-bottom: 10px; font-weight: 600;">On-ground
+          Team</b>
+        <span style="color: #a8c5be; font-size: 15px; line-height: 1.6;">Professional on-site coordination ensuring full
+          setup and rapid problem solving.</span>
+      </div>
+
+      <div class="feature-box"
+        style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 20px; padding: 30px; text-align: left; transition: all 0.3s ease; backdrop-filter: blur(10px);">
+        <div
+          style="width: 50px; height: 50px; border-radius: 12px; background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(96, 165, 250, 0.2)); display: flex; align-items: center; justify-content: center; font-size: 20px; color: #3b82f6; margin-bottom: 20px; border: 1px solid rgba(59, 130, 246, 0.2);">
+          💎</div>
+        <b style="display: block; color: #fff; font-size: 20px; margin-bottom: 10px; font-weight: 600;">Clear
+          Pricing</b>
+        <span style="color: #a8c5be; font-size: 15px; line-height: 1.6;">Transparent, itemized billing with zero hidden
+          charges or last-minute surprises.</span>
+      </div>
+
+    </div>
+
+    <a href="packages.html" class="btn-primary"
+      style="display: inline-block; margin-top: 60px; padding: 15px 40px; border-radius: 30px; font-size: 16px; font-weight: 600; background: linear-gradient(135deg, #D9B08C, #116466); border: none; box-shadow: 0 10px 25px rgba(17, 100, 102, 0.4); color: white; text-decoration: none; transition: all 0.3s ease;">START
+      PLANNING</a>
+
+  </section>
+
+  <!-- ===== MILESTONES (animated count-up on scroll) ===== -->
+  <section id="milestones"
+    style="background: linear-gradient(135deg, rgba(217,176,140,0.1), rgba(17,100,102,0.12)); padding: 80px 20px; text-align: center; border-top: 1px solid rgba(17,100,102,0.2); border-bottom: 1px solid rgba(17,100,102,0.2);">
+    <div
+      style="display: inline-flex; align-items: center; gap: 10px; color: #116466; font-weight: 600; font-size: 14px; letter-spacing: 2px; margin-bottom: 15px;">
+      <div style="width: 30px; height: 2px; background: #116466;"></div>
+      OUR IMPACT
+      <div style="width: 30px; height: 2px; background: #116466;"></div>
+    </div>
+    <h2 style="font-size: 38px; color: #fff; margin-bottom: 50px; font-weight: 700;">Numbers That Speak For Themselves
+    </h2>
+    <div style="display: flex; justify-content: center; flex-wrap: wrap; gap: 40px; max-width: 1100px; margin: 0 auto;">
+
+      <div
+        style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); border-radius: 24px; padding: 40px 50px; min-width: 200px; backdrop-filter: blur(10px);">
+        <div class="counter" data-target="500"
+          style="font-size: 56px; font-weight: 800; background: linear-gradient(135deg, #D9B08C, #116466); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+          0</div>
+        <div style="font-size: 18px; color: #a8c5be; margin-top: 8px; font-weight: 500;">Events Managed</div>
+      </div>
+
+      <div
+        style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); border-radius: 24px; padding: 40px 50px; min-width: 200px; backdrop-filter: blur(10px);">
+        <div class="counter" data-target="10000"
+          style="font-size: 56px; font-weight: 800; background: linear-gradient(135deg, #116466, #10b981); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+          0</div>
+        <div style="font-size: 18px; color: #a8c5be; margin-top: 8px; font-weight: 500;">Happy Guests</div>
+      </div>
+
+      <div
+        style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); border-radius: 24px; padding: 40px 50px; min-width: 200px; backdrop-filter: blur(10px);">
+        <div class="counter" data-target="98"
+          style="font-size: 56px; font-weight: 800; background: linear-gradient(135deg, #f59e0b, #ec4899); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+          0</div>
+        <div style="font-size: 18px; color: #a8c5be; margin-top: 8px; font-weight: 500;">% Satisfaction Rate</div>
+      </div>
+
+      <div
+        style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); border-radius: 24px; padding: 40px 50px; min-width: 200px; backdrop-filter: blur(10px);">
+        <div class="counter" data-target="7"
+          style="font-size: 56px; font-weight: 800; background: linear-gradient(135deg, #ec4899, #D9B08C); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+          0</div>
+        <div style="font-size: 18px; color: #a8c5be; margin-top: 8px; font-weight: 500;">Years Experience</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIALS ===== -->
+  <section style="background: linear-gradient(160deg, #0a1812 0%, #0c1e17 50%, #0f1f18 100%); padding: 80px 20px; text-align: center;">
+    <div
+      style="display: inline-flex; align-items: center; gap: 10px; color: #116466; font-weight: 600; font-size: 14px; letter-spacing: 2px; margin-bottom: 15px;">
+      <div style="width: 30px; height: 2px; background: #116466;"></div>
+      TESTIMONIALS
+      <div style="width: 30px; height: 2px; background: #116466;"></div>
+    </div>
+    <h2 style="font-size: 38px; color: #fff; margin-bottom: 50px; font-weight: 700;">What Our Clients Say</h2>
+
+    <div id="testimonial-wrap" style="position: relative; max-width: 800px; margin: 0 auto; overflow: hidden;">
+      <div id="testimonial-track" style="display: flex; transition: transform 0.6s cubic-bezier(0.4,0,0.2,1);">
+
+        <div class="testimonial-card" style="min-width: 100%; padding: 0 10px; box-sizing: border-box;">
+          <div
+            style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); border-radius: 24px; padding: 40px; backdrop-filter: blur(10px);">
+            <div style="font-size: 36px; color: #116466; margin-bottom: 20px; line-height: 1;">"</div>
+            <p style="font-size: 18px; color: #D1E8E2; line-height: 1.8; margin-bottom: 25px; font-style: italic;">
+              EventHub made our wedding absolutely magical. Every detail was handled with such professionalism and care
+              — from the decor to the catering. Couldn't have asked for better!</p>
+            <div style="display: flex; align-items: center; gap: 15px; justify-content: center;">
+              <div
+                style="width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, #D9B08C, #116466); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 18px;">
+                P</div>
+              <div style="text-align: left;">
+                <div style="font-weight: 700; color: #fff;">Priya Sharma</div>
+                <div style="font-size: 13px; color: #8aada7;">Wedding Client, 2025</div>
+              </div>
+            </div>
+            <div style="margin-top: 15px; color: #f59e0b; font-size: 18px;">★★★★★</div>
+          </div>
+        </div>
+
+        <div class="testimonial-card" style="min-width: 100%; padding: 0 10px; box-sizing: border-box;">
+          <div
+            style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); border-radius: 24px; padding: 40px; backdrop-filter: blur(10px);">
+            <div style="font-size: 36px; color: #116466; margin-bottom: 20px; line-height: 1;">"</div>
+            <p style="font-size: 18px; color: #D1E8E2; line-height: 1.8; margin-bottom: 25px; font-style: italic;">We
+              hired EventHub for our annual corporate networking event. The team was incredibly organized. Our guests
+              were thoroughly impressed by the premium setup and seamless execution.</p>
+            <div style="display: flex; align-items: center; gap: 15px; justify-content: center;">
+              <div
+                style="width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, #116466, #10b981); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 18px;">
+                R</div>
+              <div style="text-align: left;">
+                <div style="font-weight: 700; color: #fff;">Rahul Mehta</div>
+                <div style="font-size: 13px; color: #8aada7;">Director, TechCorp India</div>
+              </div>
+            </div>
+            <div style="margin-top: 15px; color: #f59e0b; font-size: 18px;">★★★★★</div>
+          </div>
+        </div>
+
+        <div class="testimonial-card" style="min-width: 100%; padding: 0 10px; box-sizing: border-box;">
+          <div
+            style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); border-radius: 24px; padding: 40px; backdrop-filter: blur(10px);">
+            <div style="font-size: 36px; color: #116466; margin-bottom: 20px; line-height: 1;">"</div>
+            <p style="font-size: 18px; color: #D1E8E2; line-height: 1.8; margin-bottom: 25px; font-style: italic;">My
+              private birthday party was more than I ever dreamed. The decor was stunning and the team handled
+              everything from logistics to entertainment. Booking was so simple and quick!</p>
+            <div style="display: flex; align-items: center; gap: 15px; justify-content: center;">
+              <div
+                style="width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, #f59e0b, #ec4899); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 18px;">
+                A</div>
+              <div style="text-align: left;">
+                <div style="font-weight: 700; color: #fff;">Ananya Desai</div>
+                <div style="font-size: 13px; color: #8aada7;">Private Party Client, 2026</div>
+              </div>
+            </div>
+            <div style="margin-top: 15px; color: #f59e0b; font-size: 18px;">★★★★★</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Dots navigation -->
+      <div id="testimonial-dots" style="margin-top: 30px; display: flex; justify-content: center; gap: 10px;">
+        <button onclick="goToSlide(0)" class="t-dot"
+          style="width:10px;height:10px;border-radius:50%;background:#116466;border:none;cursor:pointer;padding:0;transition:all 0.3s;"></button>
+        <button onclick="goToSlide(1)" class="t-dot"
+          style="width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.2);border:none;cursor:pointer;padding:0;transition:all 0.3s;"></button>
+        <button onclick="goToSlide(2)" class="t-dot"
+          style="width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.2);border:none;cursor:pointer;padding:0;transition:all 0.3s;"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== NEWSLETTER ===== -->
+  <section
+    style="background: linear-gradient(135deg, rgba(217,176,140,0.12), rgba(17,100,102,0.12)); padding: 80px 20px; text-align: center; border-top: 1px solid rgba(17,100,102,0.2);">
+    <div style="max-width: 600px; margin: 0 auto;">
+      <div style="font-size: 40px; margin-bottom: 15px;">📬</div>
+      <h2 style="font-size: 36px; color: #fff; margin-bottom: 15px; font-weight: 700;">Stay in the Loop</h2>
+      <p style="color: #a8c5be; font-size: 16px; margin-bottom: 35px; line-height: 1.6;">Get exclusive invites,
+        early-bird discounts, and event updates straight to your inbox. No spam, ever.</p>
+      <form id="newsletter-form" style="display: flex; gap: 12px; max-width: 480px; margin: 0 auto;"
+        onsubmit="subscribeNewsletter(event)">
+        <input type="email" id="nl-email" placeholder="Enter your email address" required
+          style="flex: 1; padding: 16px 20px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.3); color: #fff; font-size: 15px; outline: none; font-family: 'Poppins', sans-serif; transition: border-color 0.3s;">
+        <button type="submit"
+          style="padding: 16px 28px; border-radius: 12px; border: none; background: linear-gradient(135deg, #D9B08C, #116466); color: #fff; font-weight: 600; font-size: 15px; cursor: pointer; white-space: nowrap; font-family: 'Poppins', sans-serif; transition: all 0.3s;">
+          Subscribe
+        </button>
+      </form>
+      <p id="nl-msg" style="margin-top: 15px; font-size: 14px; color: #10b981; display: none;">✓ You're subscribed!
+        Thanks for joining EventHub.</p>
+    </div>
+  </section>
+
+  <audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+
+    <div class="footer-top">
+
+      <div class="footer-col">
+        <a href="index.html" class="logo">
+          <img src="your-logo.png" alt="logo">
+          <span>EVENTHUB</span>
+        </a>
+
+        <p class="footer-desc">
+          Plan smarter, celebrate better â€” Eventhub.
+        </p>
+
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>QUICK LINKS</h4>
+        <a href="events.html">Events</a>
+        <a href="packages.html">Packages</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contact.html">Contact</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>CONTACT</h4>
+        <p><i class="fas fa-phone"></i> +91 93071 77701</p>
+        <p><i class="fas fa-envelope"></i> eventhub@gmail.com</p>
+        <p><i class="fas fa-map-marker-alt"></i> Goa, India</p>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; Esham Chari And Vishnu Parab&ndash;Eventhub 2026. All Rights Reserved.</p>
+      <a href="#" id="backToTop">&#8593; Back to top</a>
+    </div>
+
+  </footer>
+
+  <script>
+    function openSidebar() {
+      document.getElementById("sidebar").style.right = "0";
+    }
+
+    function closeSidebar() {
+      document.getElementById("sidebar").style.right = "-250px";
+    }
+
+    const music = document.getElementById("bgMusic");
+
+    // Check if music was playing
+    if (localStorage.getItem("musicPlaying") === "true") {
+      music.currentTime = localStorage.getItem("musicTime") || 0;
+      music.play().catch(() => { });
+    }
+
+    // Save state before leaving page
+    window.addEventListener("beforeunload", () => {
+      localStorage.setItem("musicPlaying", !music.paused);
+      localStorage.setItem("musicTime", music.currentTime);
+    });
+
+    // First user interaction → start music
+    document.addEventListener("click", () => {
+      if (music.paused) {
+        music.play();
+        localStorage.setItem("musicPlaying", "true");
+      }
+    }, { once: true });
+
+    // ================= BACK TO TOP =================
+
+    const backToTop = document.getElementById("backToTop");
+
+    // Hide initially (JS)
+    backToTop.style.display = "none";
+
+    // Scroll detection (jQuery)
+    $(window).on("scroll", function () {
+      if ($(this).scrollTop() > 200) {
+        $("#backToTop").fadeIn();   // jQuery animation
+      } else {
+        $("#backToTop").fadeOut();
+      }
+    });
+
+    // Click event (JS + smooth scroll)
+    backToTop.addEventListener("click", function (e) {
+      e.preventDefault();
+
+      // Smooth scroll (JS)
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+    });
+
+    // ===== COUNTER ANIMATION (Intersection Observer) =====
+    const counters = document.querySelectorAll('.counter');
+    let counted = false;
+
+    function runCounters() {
+      counters.forEach(counter => {
+        const target = parseInt(counter.getAttribute('data-target'));
+        const duration = 2000;
+        const step = Math.ceil(target / (duration / 16));
+        let current = 0;
+        const timer = setInterval(() => {
+          current += step;
+          if (current >= target) {
+            current = target;
+            clearInterval(timer);
+          }
+          counter.textContent = current.toLocaleString('en-IN') + (target === 98 ? '' : '+');
+        }, 16);
+      });
+    }
+
+    const milestoneObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && !counted) {
+          counted = true;
+          runCounters();
+        }
+      });
+    }, { threshold: 0.3 });
+
+    const milestonesSection = document.getElementById('milestones');
+    if (milestonesSection) milestoneObserver.observe(milestonesSection);
+
+    // ===== TESTIMONIAL AUTO-SLIDER =====
+    let currentSlide = 0;
+    const totalSlides = 3;
+    const track = document.getElementById('testimonial-track');
+    const dots = document.querySelectorAll('.t-dot');
+
+    function goToSlide(n) {
+      currentSlide = n;
+      track.style.transform = `translateX(-${n * 100}%)`;
+      dots.forEach((d, i) => {
+        d.style.background = i === n ? '#116466' : 'rgba(255,255,255,0.2)';
+        d.style.transform = i === n ? 'scale(1.3)' : 'scale(1)';
+      });
+    }
+
+    // Auto-advance every 5s
+    setInterval(() => {
+      goToSlide((currentSlide + 1) % totalSlides);
+    }, 5000);
+
+    // ===== NEWSLETTER FORM =====
+    function subscribeNewsletter(e) {
+      e.preventDefault();
+      const email = document.getElementById('nl-email').value;
+      if (email) {
+        document.getElementById('newsletter-form').style.display = 'none';
+        document.getElementById('nl-msg').style.display = 'block';
+      }
+    }
+
+  </script>
+
+</body>
+
+</html>

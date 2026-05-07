@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin Login - EventHub</title>
+
+<link rel="stylesheet" href="style.css">
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+
+<body class="auth-body">
+
+<div class="auth-header">
+  <img src="your-logo.png">
+  <span>EVENTHUB</span>
+</div>
+
+<div class="auth-card">
+
+  <h2>Admin <span>Login</span></h2>
+  <p>Access dashboard</p>
+
+  <form id="adminLoginForm">
+
+    <div class="input-group">
+      <input type="text" name="username" placeholder="Username" required>
+    </div>
+
+    <div class="input-group">
+      <input type="password" id="adminPass" name="password" placeholder="Password" required>
+      <span class="toggle-pass">👁</span>
+    </div>
+
+    <button type="submit" class="auth-btn">Login →</button>
+
+    <p id="errorMsg" style="color:red;"></p>
+
+  </form>
+
+</div>
+
+<script>
+
+$(document).ready(function(){
+
+  // toggle password
+  $(".toggle-pass").click(function(){
+    let input = $("#adminPass");
+    input.attr("type", input.attr("type") === "password" ? "text" : "password");
+  });
+
+  // AJAX login
+  $("#adminLoginForm").submit(function(e){
+    e.preventDefault();
+
+    let formData = $(this).serialize();
+    console.log("Sending:", formData); // 🔥 debug
+
+    $.ajax({
+      url: "admin_login.php",
+      method: "POST",
+      data: formData,
+
+      success: function(res){
+        console.log("Server response:", res);
+
+        if(res.trim() === "success"){
+          window.location.href = "admin_dashboard.php";
+        } else {
+          $("#errorMsg").text(res);
+        }
+      },
+
+      error: function(){
+        $("#errorMsg").text("Server error");
+      }
+    });
+
+  });
+
+});
+</script>
+
+
+</body>
+</html>

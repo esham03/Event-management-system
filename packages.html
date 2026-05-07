@@ -1,0 +1,373 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Packages – EventHub</title>
+<link rel="stylesheet" href="style.css?v=3">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:#0f1714;color:#fff;font-family:'Poppins',sans-serif;}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;color:#116466;font-weight:600;font-size:13px;letter-spacing:2px;}
+.eyebrow span{width:30px;height:2px;background:#116466;display:block;}
+.hero{text-align:center;padding:90px 20px 50px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:-150px;left:50%;transform:translateX(-50%);width:700px;height:500px;background:radial-gradient(circle,rgba(217,176,140,0.13),transparent 70%);pointer-events:none;}
+.hero h1{font-size:clamp(36px,6vw,60px);font-weight:800;margin:14px 0;}
+.hero h1 em{font-style:normal;background:linear-gradient(135deg,#D9B08C,#116466);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.hero p{color:#a8c5be;font-size:16px;max-width:540px;margin:0 auto;}
+.cat-section{max-width:1300px;margin:0 auto;padding:20px 24px 60px;}
+.cat-head{display:flex;align-items:center;gap:16px;margin:50px 0 28px;}
+.cat-head h2{font-size:22px;font-weight:700;white-space:nowrap;}
+.cat-head::after{content:'';flex:1;height:1px;background:rgba(255,255,255,0.07);}
+.cat-icon{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.pkg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+@media(max-width:900px){.pkg-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:580px){.pkg-grid{grid-template-columns:1fr;}}
+.pkg-card{position:relative;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:22px;overflow:hidden;transition:all .3s;text-decoration:none;display:block;}
+.pkg-card:hover{transform:translateY(-6px);border-color:rgba(17,100,102,0.35);box-shadow:0 20px 50px rgba(17,100,102,0.12);}
+.pkg-card.featured{border-color:rgba(236,72,153,0.3);background:rgba(236,72,153,0.03);}
+.pkg-card.featured:hover{border-color:rgba(236,72,153,0.6);box-shadow:0 20px 50px rgba(236,72,153,0.15);}
+.pkg-badge{position:absolute;top:14px;right:14px;background:linear-gradient(135deg,#ec4899,#f59e0b);color:#fff;font-size:10px;font-weight:700;letter-spacing:1px;padding:4px 12px;border-radius:20px;z-index:2;}
+.pkg-img{width:100%;height:200px;object-fit:cover;display:block;transition:transform .5s;}
+.pkg-card:hover .pkg-img{transform:scale(1.05);}
+.pkg-body{padding:22px 24px 24px;}
+.pkg-tier{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px;}
+.pkg-name{font-size:19px;font-weight:700;color:#fff;margin-bottom:10px;}
+.pkg-features{list-style:none;margin-bottom:18px;}
+.pkg-features li{font-size:13px;color:#a8c5be;padding:5px 0;border-bottom:1px solid rgba(255,255,255,0.04);display:flex;align-items:center;gap:8px;}
+.pkg-features li:last-child{border-bottom:none;}
+.pkg-features li i{color:#10b981;font-size:11px;flex-shrink:0;}
+.pkg-footer{display:flex;align-items:center;justify-content:space-between;margin-top:4px;}
+.pkg-price{font-size:22px;font-weight:800;background:linear-gradient(135deg,#D9B08C,#116466);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.pkg-cta{padding:9px 18px;border-radius:50px;background:rgba(17,100,102,0.12);border:1px solid rgba(17,100,102,0.25);color:#116466;font-size:12px;font-weight:600;transition:.25s;}
+.pkg-card:hover .pkg-cta{background:rgba(17,100,102,0.2);border-color:#116466;}
+.pkg-card.featured .pkg-price{background:linear-gradient(135deg,#ec4899,#f59e0b);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.pkg-card.featured .pkg-cta{background:rgba(236,72,153,0.12);border-color:rgba(236,72,153,0.3);color:#ec4899;}
+.faq-section{max-width:860px;margin:10px auto 80px;padding:0 24px;}
+.faq-title{text-align:center;margin-bottom:40px;}
+.faq-title h2{font-size:34px;font-weight:700;color:#fff;margin-top:12px;}
+.faq-item{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:16px;padding:22px 26px;margin-bottom:12px;cursor:pointer;transition:border-color .3s;}
+.faq-item.open{border-color:rgba(17,100,102,0.4);}
+.faq-q{display:flex;justify-content:space-between;align-items:center;gap:14px;}
+.faq-q h3{font-size:16px;font-weight:600;color:#f1f5f9;margin:0;}
+.faq-icon{font-size:20px;color:#116466;flex-shrink:0;transition:transform .3s;}
+.faq-item.open .faq-icon{transform:rotate(45deg);}
+.faq-a{display:none;margin-top:14px;font-size:14px;color:#a8c5be;line-height:1.8;}
+.faq-item.open .faq-a{display:block;}
+</style>
+</head>
+
+<body>
+
+<header class="top-header">
+  <a href="index.html" class="logo"><img src="your-logo.png" alt="logo"><span>EVENTHUB</span></a>
+  <a href="booking-ticket.html" class="btn-primary center-btn">BOOK NOW</a>
+  <div class="menu-icon" onclick="openSidebar()">☰</div>
+</header>
+<div id="sidebar" class="sidebar">
+  <span class="close-btn" onclick="closeSidebar()">×</span>
+  <a href="index.html">Home</a><a href="events.html">Events</a>
+  <a href="packages.html">Packages</a><a href="gallery.html">Gallery</a>
+  <a href="booking-ticket.html">Booking</a><a href="contact.html">Contact</a>
+</div>
+
+<section class="hero" style="position: relative; min-height: 50vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; overflow: hidden; padding-top: 120px; padding-bottom: 80px;">
+
+  <!-- BACKGROUND GLOWS -->
+  <div style="position:absolute; top: -100px; left: 10%; width: 400px; height: 400px; background: rgba(217, 176, 140, 0.15); filter: blur(100px); border-radius: 50%; z-index: -1; pointer-events: none;"></div>
+  <div style="position:absolute; bottom: -100px; right: 10%; width: 400px; height: 400px; background: rgba(17, 100, 102, 0.15); filter: blur(100px); border-radius: 50%; z-index: -1; pointer-events: none;"></div>
+
+  <div style="position: relative; z-index: 2; max-width: 900px; padding: 0 20px; display: flex; flex-direction: column; align-items: center;">
+    
+    <div style="display: inline-flex; align-items: center; gap: 10px; padding: 8px 20px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 50px; font-size: 12px; color: #116466; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 24px; backdrop-filter: blur(10px); box-shadow: 0 4px 20px rgba(0,0,0,0.2);">
+      <span style="width: 8px; height: 8px; border-radius: 50%; background: #116466; box-shadow: 0 0 10px #116466;"></span>
+      Our Offerings
+    </div>
+
+    <h1 style="font-size: clamp(40px, 6vw, 64px); font-weight: 800; line-height: 1.1; margin-bottom: 20px; letter-spacing: -1px; text-shadow: 0 10px 30px rgba(0,0,0,0.4);">
+      Event Packages<br>
+      <span style="position: relative; display: inline-block;">
+        <span style="position: relative; z-index: 1; background: linear-gradient(135deg, #D9B08C, #116466); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Crafted For You</span>
+      </span>
+    </h1>
+    
+    <p style="font-size: clamp(16px, 2vw, 18px); color: #a8c5be; margin-bottom: 0; font-weight: 400; max-width: 600px; line-height: 1.6;">
+      Comprehensive solutions tailored to make your special moments truly unforgettable. Discover packages designed to fit any scale and budget.
+    </p>
+
+  </div>
+</section>
+
+<div class="cat-section">
+
+  <!-- WEDDING -->
+  <div class="cat-head">
+    <div class="cat-icon" style="background:rgba(236,72,153,0.15);">💍</div>
+    <h2>Wedding Packages</h2>
+  </div>
+  <div class="pkg-grid">
+    <a href="basic-wedding.html" class="pkg-card">
+      <img class="pkg-img" src="images/basic-wedding.jpg" alt="Basic Wedding">
+      <div class="pkg-body">
+        <div class="pkg-tier" style="color:#ec4899;">Basic</div>
+        <div class="pkg-name">Basic Wedding</div>
+        <ul class="pkg-features">
+          <li><i class="fa-solid fa-check"></i>Up to 100 guests</li>
+          <li><i class="fa-solid fa-check"></i>Basic décor & florals</li>
+          <li><i class="fa-solid fa-check"></i>Catering coordination</li>
+          <li><i class="fa-solid fa-check"></i>1 photographer</li>
+        </ul>
+        <div class="pkg-footer">
+          <span class="pkg-price">₹1,00,000</span>
+          <span class="pkg-cta">View Details →</span>
+        </div>
+      </div>
+    </a>
+    <a href="standard-wedding.html" class="pkg-card">
+      <img class="pkg-img" src="images/standard-wedding.jpg" alt="Standard Wedding">
+      <div class="pkg-body">
+        <div class="pkg-tier" style="color:#D9B08C;">Standard</div>
+        <div class="pkg-name">Standard Wedding</div>
+        <ul class="pkg-features">
+          <li><i class="fa-solid fa-check"></i>Up to 250 guests</li>
+          <li><i class="fa-solid fa-check"></i>Premium décor & florals</li>
+          <li><i class="fa-solid fa-check"></i>Full catering service</li>
+          <li><i class="fa-solid fa-check"></i>2 photographers + video</li>
+        </ul>
+        <div class="pkg-footer">
+          <span class="pkg-price">₹2,00,000</span>
+          <span class="pkg-cta">View Details →</span>
+        </div>
+      </div>
+    </a>
+    <a href="premium-wedding.html" class="pkg-card featured">
+      <div class="pkg-badge">⭐ MOST POPULAR</div>
+      <img class="pkg-img" src="images/premium-wedding.jpg" alt="Premium Wedding">
+      <div class="pkg-body">
+        <div class="pkg-tier" style="color:#f59e0b;">👑 Premium</div>
+        <div class="pkg-name">Premium Wedding</div>
+        <ul class="pkg-features">
+          <li><i class="fa-solid fa-check"></i>Unlimited guests</li>
+          <li><i class="fa-solid fa-check"></i>Luxury décor & venue</li>
+          <li><i class="fa-solid fa-check"></i>Gourmet catering</li>
+          <li><i class="fa-solid fa-check"></i>Full media team</li>
+        </ul>
+        <div class="pkg-footer">
+          <span class="pkg-price">₹4,50,000</span>
+          <span class="pkg-cta" style="background:rgba(236,72,153,0.12);border-color:rgba(236,72,153,0.3);color:#ec4899;">View Details →</span>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <!-- CORPORATE -->
+  <div class="cat-head">
+    <div class="cat-icon" style="background:rgba(17,100,102,0.15);">🏢</div>
+    <h2>Corporate Packages</h2>
+  </div>
+  <div class="pkg-grid">
+    <a href="basic-corporate.html" class="pkg-card">
+      <img class="pkg-img" src="images/basic-corporate.jpg" alt="Basic Corporate">
+      <div class="pkg-body">
+        <div class="pkg-tier" style="color:#116466;">Basic</div>
+        <div class="pkg-name">Basic Corporate</div>
+        <ul class="pkg-features">
+          <li><i class="fa-solid fa-check"></i>Up to 50 attendees</li>
+          <li><i class="fa-solid fa-check"></i>AV & projector setup</li>
+          <li><i class="fa-solid fa-check"></i>Tea/coffee & snacks</li>
+          <li><i class="fa-solid fa-check"></i>Basic branding</li>
+        </ul>
+        <div class="pkg-footer">
+          <span class="pkg-price">₹30,000</span>
+          <span class="pkg-cta">View Details →</span>
+        </div>
+      </div>
+    </a>
+    <a href="standard-corporate.html" class="pkg-card">
+      <img class="pkg-img" src="images/standard-corporate.jpg" alt="Standard Corporate">
+      <div class="pkg-body">
+        <div class="pkg-tier" style="color:#D9B08C;">Standard</div>
+        <div class="pkg-name">Standard Corporate</div>
+        <ul class="pkg-features">
+          <li><i class="fa-solid fa-check"></i>Up to 150 attendees</li>
+          <li><i class="fa-solid fa-check"></i>Full AV & LED setup</li>
+          <li><i class="fa-solid fa-check"></i>Lunch & refreshments</li>
+          <li><i class="fa-solid fa-check"></i>Branded materials</li>
+        </ul>
+        <div class="pkg-footer">
+          <span class="pkg-price">₹50,000</span>
+          <span class="pkg-cta">View Details →</span>
+        </div>
+      </div>
+    </a>
+    <a href="premium-corporate.html" class="pkg-card featured">
+      <div class="pkg-badge">⭐ MOST POPULAR</div>
+      <img class="pkg-img" src="images/premium-corporate.jpg" alt="Premium Corporate">
+      <div class="pkg-body">
+        <div class="pkg-tier" style="color:#f59e0b;">👑 Premium</div>
+        <div class="pkg-name">Premium Corporate</div>
+        <ul class="pkg-features">
+          <li><i class="fa-solid fa-check"></i>Unlimited attendees</li>
+          <li><i class="fa-solid fa-check"></i>Stage & full production</li>
+          <li><i class="fa-solid fa-check"></i>Gourmet dining</li>
+          <li><i class="fa-solid fa-check"></i>Live streaming</li>
+        </ul>
+        <div class="pkg-footer">
+          <span class="pkg-price">₹2,10,000</span>
+          <span class="pkg-cta" style="background:rgba(236,72,153,0.12);border-color:rgba(236,72,153,0.3);color:#ec4899;">View Details →</span>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <!-- PRIVATE PARTY -->
+  <div class="cat-head">
+    <div class="cat-icon" style="background:rgba(245,158,11,0.15);">🥳</div>
+    <h2>Private Party Packages</h2>
+  </div>
+  <div class="pkg-grid">
+    <a href="basic-private-party.html" class="pkg-card">
+      <img class="pkg-img" src="images/basic-private-party.jpg" alt="Basic Party">
+      <div class="pkg-body">
+        <div class="pkg-tier" style="color:#f59e0b;">Basic</div>
+        <div class="pkg-name">Basic Party</div>
+        <ul class="pkg-features">
+          <li><i class="fa-solid fa-check"></i>Up to 30 guests</li>
+          <li><i class="fa-solid fa-check"></i>Theme décor setup</li>
+          <li><i class="fa-solid fa-check"></i>Snacks & beverages</li>
+          <li><i class="fa-solid fa-check"></i>DJ for 3 hours</li>
+        </ul>
+        <div class="pkg-footer">
+          <span class="pkg-price">₹40,000</span>
+          <span class="pkg-cta">View Details →</span>
+        </div>
+      </div>
+    </a>
+    <a href="standard-private-party.html" class="pkg-card">
+      <img class="pkg-img" src="images/standard-private-party.jpg" alt="Standard Party">
+      <div class="pkg-body">
+        <div class="pkg-tier" style="color:#D9B08C;">Standard</div>
+        <div class="pkg-name">Standard Party</div>
+        <ul class="pkg-features">
+          <li><i class="fa-solid fa-check"></i>Up to 80 guests</li>
+          <li><i class="fa-solid fa-check"></i>Premium décor & lights</li>
+          <li><i class="fa-solid fa-check"></i>Dinner buffet</li>
+          <li><i class="fa-solid fa-check"></i>DJ + photo booth</li>
+        </ul>
+        <div class="pkg-footer">
+          <span class="pkg-price">₹75,000</span>
+          <span class="pkg-cta">View Details →</span>
+        </div>
+      </div>
+    </a>
+    <a href="premium-private-party.html" class="pkg-card featured">
+      <div class="pkg-badge">⭐ MOST POPULAR</div>
+      <img class="pkg-img" src="images/premium-private-party.jpg" alt="Premium Party">
+      <div class="pkg-body">
+        <div class="pkg-tier" style="color:#f59e0b;">👑 Premium</div>
+        <div class="pkg-name">Premium Party</div>
+        <ul class="pkg-features">
+          <li><i class="fa-solid fa-check"></i>Up to 200 guests</li>
+          <li><i class="fa-solid fa-check"></i>Luxury venue & décor</li>
+          <li><i class="fa-solid fa-check"></i>Gourmet catering</li>
+          <li><i class="fa-solid fa-check"></i>Full entertainment</li>
+        </ul>
+        <div class="pkg-footer">
+          <span class="pkg-price">₹2,00,000</span>
+          <span class="pkg-cta" style="background:rgba(236,72,153,0.12);border-color:rgba(236,72,153,0.3);color:#ec4899;">View Details →</span>
+        </div>
+      </div>
+    </a>
+  </div>
+
+</div>
+
+<!-- FAQ -->
+<div class="faq-section">
+  <div class="faq-title">
+    <div class="eyebrow"><span></span>FAQ<span></span></div>
+    <h2>Frequently Asked Questions</h2>
+  </div>
+
+  <div class="faq-item" onclick="toggleFaq(this)">
+    <div class="faq-q"><h3>Can I customise a package to fit my budget?</h3><span class="faq-icon">+</span></div>
+    <div class="faq-a">Absolutely! All packages are fully customisable. Contact us and our team will tailor a solution to your requirements and budget.</div>
+  </div>
+  <div class="faq-item" onclick="toggleFaq(this)">
+    <div class="faq-q"><h3>How far in advance should I book?</h3><span class="faq-icon">+</span></div>
+    <div class="faq-a">We recommend 4–6 weeks for standard events and 3–6 months for large weddings. Peak season (November–February) slots fill very quickly.</div>
+  </div>
+  <div class="faq-item" onclick="toggleFaq(this)">
+    <div class="faq-q"><h3>What is the cancellation / refund policy?</h3><span class="faq-icon">+</span></div>
+    <div class="faq-a">Cancellations 30+ days out get a full refund. 15–30 days: 50% refund. Under 15 days: non-refundable. See your booking agreement for full details.</div>
+  </div>
+  <div class="faq-item" onclick="toggleFaq(this)">
+    <div class="faq-q"><h3>Do you provide photographers and caterers?</h3><span class="faq-icon">+</span></div>
+    <div class="faq-a">Yes! Standard and Premium packages include curated vendor coordination — photographers, videographers, decorators, caterers, and entertainment.</div>
+  </div>
+  <div class="faq-item" onclick="toggleFaq(this)">
+    <div class="faq-q"><h3>How do I pay? Is online payment available?</h3><span class="faq-icon">+</span></div>
+    <div class="faq-a">We accept UPI, net banking, and cards. A 30% advance confirms the booking, with the balance due 7 days before the event.</div>
+  </div>
+</div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+
+    <div class="footer-top">
+
+      <div class="footer-col">
+        <a href="index.html" class="logo">
+          <img src="your-logo.png" alt="logo">
+          <span>EVENTHUB</span>
+        </a>
+
+        <p class="footer-desc">
+          Plan smarter, celebrate better â€” Eventhub.
+        </p>
+
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>QUICK LINKS</h4>
+        <a href="events.html">Events</a>
+        <a href="packages.html">Packages</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contact.html">Contact</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>CONTACT</h4>
+        <p><i class="fas fa-phone"></i> +91 93071 77701</p>
+        <p><i class="fas fa-envelope"></i> eventhub@gmail.com</p>
+        <p><i class="fas fa-map-marker-alt"></i> Goa, India</p>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; Esham Chari And Vishnu Parab&ndash;Eventhub 2026. All Rights Reserved.</p>
+      <a href="#" id="backToTop">&#8593; Back to top</a>
+    </div>
+
+  </footer>
+
+<script>
+function openSidebar(){document.getElementById('sidebar').style.right='0';}
+function closeSidebar(){document.getElementById('sidebar').style.right='-250px';}
+function toggleFaq(el){
+  const isOpen=el.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(f=>{f.classList.remove('open');f.querySelector('.faq-icon').textContent='+';});
+  if(!isOpen){el.classList.add('open');el.querySelector('.faq-icon').textContent='×';}
+}
+</script>
+</body>
+</html>

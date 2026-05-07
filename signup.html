@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Signup - EventHub</title>
+
+<link rel="stylesheet" href="style.css">
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+
+<body class="auth-body">
+
+<!-- HEADER -->
+<div class="auth-header">
+  <img src="your-logo.png">
+  <span>EVENTHUB</span>
+</div>
+
+<!-- CARD -->
+<div class="auth-card">
+
+  <h2>Create <span>Account</span></h2>
+  <p>Join EventHub today</p>
+
+  <form action="signup.php" method="POST">
+
+    <div class="input-group">
+      <input type="text" name="name" placeholder="Full Name" required>
+    </div>
+
+    <div class="input-group">
+      <input type="email" name="email" placeholder="Email" required>
+    </div>
+
+    <div class="input-group">
+      <input type="password" id="password" name="password" placeholder="Password" required>
+      <span class="toggle-pass">👁</span>
+      <small id="strength"></small>
+    </div>
+
+    <button class="auth-btn">Sign Up →</button>
+
+  </form>
+
+  <div class="auth-footer">
+    Already have an account? <a href="login.html">Login</a>
+  </div>
+
+</div>
+
+<script>
+// Fade
+$(".auth-card").hide().fadeIn(800);
+
+// Toggle Password
+$(".toggle-pass").click(function(){
+  let input=$("#password");
+
+  if(input.attr("type")==="password"){
+    input.attr("type","text");
+    $(this).text("🙈");
+  }else{
+    input.attr("type","password");
+    $(this).text("👁");
+  }
+});
+
+// Password Strength
+$("#password").on("keyup", function(){
+  let val=$(this).val();
+  let strength=$("#strength");
+
+  if(val.length<6){
+    strength.text("Weak").css("color","red");
+  }else if(/[A-Z]/.test(val) && /[0-9]/.test(val)){
+    strength.text("Strong").css("color","lime");
+  }else{
+    strength.text("Medium").css("color","orange");
+  }
+});
+</script>
+
+</body>
+</html>

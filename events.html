@@ -1,0 +1,475 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore EventHub's exclusive upcoming events — weddings, DJ fests, corporate networking and more in Goa.">
+  <title>Events | EventHub</title>
+  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body { background: #0f1714; overflow-x: hidden; }
+
+    /* ── HERO ── */
+    .ev-hero {
+      position: relative;
+      min-height: 340px;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center;
+      overflow: hidden;
+      padding: 100px 20px 60px;
+    }
+    .ev-hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 50% 0%, rgba(217,176,140,.35) 0%, rgba(17,100,102,.15) 40%, transparent 70%),
+                  linear-gradient(180deg, #0f1714 0%, #0a0f20 100%);
+    }
+    .ev-hero-inner { position: relative; z-index: 2; max-width: 720px; margin: 0 auto; }
+    .ev-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 7px 18px;
+      background: rgba(17,100,102,.1); border: 1px solid rgba(17,100,102,.3);
+      border-radius: 30px; color: #116466;
+      font-size: 12px; font-weight: 700; letter-spacing: 2.5px;
+      text-transform: uppercase; margin-bottom: 22px;
+    }
+    .ev-hero-inner h1 {
+      font-size: clamp(32px, 5vw, 56px); font-weight: 800;
+      color: #fff; line-height: 1.15; margin-bottom: 16px;
+      letter-spacing: -0.5px;
+    }
+    .ev-hero-inner h1 span { color: #116466; }
+    .ev-hero-inner p { color: #a8c5be; font-size: 17px; line-height: 1.7; }
+
+    /* ── CAROUSEL WRAP ── */
+    .sc-wrap {
+      position: relative;
+      max-width: 1400px;
+      margin: 30px auto 0;
+      padding: 0 70px;
+    }
+    .sc-container {
+      overflow: hidden;
+      padding: 50px 0;
+      position: relative;
+    }
+    /* fade edges */
+    .sc-container::before,
+    .sc-container::after {
+      content: ''; position: absolute; top: 0; height: 100%;
+      width: 130px; z-index: 10; pointer-events: none;
+    }
+    .sc-container::before { left:0;  background: linear-gradient(to right, #0f1714, transparent); }
+    .sc-container::after  { right:0; background: linear-gradient(to left,  #0f1714, transparent); }
+
+    .sc-track {
+      display: flex;
+      gap: 30px;
+      will-change: transform;
+    }
+
+    /* ── CARD ── */
+    .sc-card-link { text-decoration: none; color: inherit; flex-shrink: 0; }
+    .sc-card {
+      width: 360px;
+      border-radius: 24px;
+      background: rgba(255,255,255,.03);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,.06);
+      overflow: hidden;
+      transform: scale(.82);
+      opacity: .5;
+      transition: transform .5s cubic-bezier(.25,1,.5,1),
+                  opacity  .5s ease,
+                  box-shadow .5s ease;
+      position: relative;
+    }
+    .sc-card::after {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: var(--ac, #116466);
+      opacity: 0; transition: opacity .4s;
+    }
+    .sc-card.active {
+      transform: scale(1);
+      opacity: 1;
+      box-shadow: 0 30px 70px rgba(0,0,0,.55), 0 0 40px rgba(17,100,102,.12);
+      border-color: rgba(255,255,255,.1);
+    }
+    .sc-card.active::after { opacity: 1; }
+
+    .sc-card img {
+      width: 100%; height: 240px; object-fit: cover;
+      transition: transform .6s ease;
+      display: block;
+    }
+    .sc-card.active:hover img { transform: scale(1.06); }
+
+    .sc-card-content {
+      padding: 28px 26px 24px;
+      background: linear-gradient(180deg, rgba(10,15,30,.6) 0%, #0a0f1e 100%);
+    }
+    .sc-card-content h3 { font-size: 22px; font-weight: 700; color: #fff; margin-bottom: 8px; }
+    .sc-card-content .price {
+      font-size: 22px; font-weight: 700;
+      color: var(--ac, #116466); margin-bottom: 20px;
+    }
+    .sc-card-content .price span { font-size: 14px; font-weight: 400; color: #8aada7; }
+    .sc-card-content .view-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 22px;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 30px;
+      color: #fff; font-size: 13px; font-weight: 600;
+      letter-spacing: .8px; text-transform: uppercase;
+      transition: all .3s ease; cursor: pointer;
+    }
+    .sc-card.active:hover .view-btn {
+      background: var(--ac, #116466);
+      border-color: var(--ac, #116466);
+      box-shadow: 0 8px 20px rgba(0,0,0,.3);
+    }
+
+    /* ── NAV BUTTONS ── */
+    .nav-btn {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      width: 52px; height: 52px; border-radius: 50%;
+      background: rgba(15,23,42,.7); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,.1);
+      color: #fff; font-size: 18px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; z-index: 20;
+      transition: all .3s ease;
+    }
+    .nav-btn:hover { background: #116466; border-color: #116466; transform: translateY(-50%) scale(1.08); box-shadow: 0 0 20px rgba(17,100,102,.4); }
+    #prevBtn { left: 8px; }
+    #nextBtn { right: 8px; }
+
+    /* ── PROGRESS BAR ── */
+    .ev-progress {
+      max-width: 500px; height: 3px;
+      background: rgba(255,255,255,.06);
+      border-radius: 3px; margin: 0 auto 80px; overflow: hidden;
+    }
+    .ev-progress-fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, #D9B08C, #116466);
+      border-radius: 3px;
+    }
+
+    /* ── KEYBOARD HINT ── */
+    .key-hint {
+      text-align: center; margin-top: -50px; margin-bottom: 30px;
+      color: #4b5563; font-size: 13px; letter-spacing: 1px;
+    }
+    .key-hint kbd {
+      display: inline-block; padding: 2px 8px;
+      border: 1px solid #374151; border-radius: 5px;
+      color: #8aada7; font-size: 12px;
+      background: rgba(255,255,255,.03);
+    }
+
+    @media (max-width: 768px) {
+      .sc-wrap { padding: 0 50px; }
+      .sc-card  { width: 290px; }
+      .key-hint { display: none; }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="top-header">
+  <a href="index.html" class="logo">
+    <img src="your-logo.png" alt="EventHub Logo">
+    <span>EVENTHUB</span>
+  </a>
+  <div class="center-btn">
+    <a href="contact.html" class="btn-primary">ENQUIRE / BOOK</a>
+  </div>
+  <div class="menu-icon" onclick="openSidebar()">☰</div>
+</header>
+
+<!-- SIDEBAR -->
+<div id="sidebar" class="sidebar">
+  <span class="close-btn" onclick="closeSidebar()">×</span>
+  <a href="index.html">Home</a>
+  <a href="events.html" style="color:#116466;">Events</a>
+  <a href="packages.html">Packages</a>
+  <a href="gallery.html">Gallery</a>
+  <a href="booking-ticket.html">Booking</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<!-- HERO -->
+<section class="ev-hero">
+  <div class="ev-hero-inner">
+    <div class="ev-badge"><i class="fas fa-star"></i> Exclusive Lineup</div>
+    <h1>Upcoming <span>Experiences</span></h1>
+    <p>Handpicked events crafted to inspire, connect, and entertain.<br>Use arrow keys or swipe to explore.</p>
+  </div>
+</section>
+
+<!-- CAROUSEL -->
+<div class="sc-wrap">
+  <button id="prevBtn" class="nav-btn" aria-label="Previous"><i class="fas fa-chevron-left"></i></button>
+
+  <div class="sc-container">
+    <div class="sc-track" id="scTrack">
+
+      <a href="wedding-expo.html" class="sc-card-link">
+        <div class="sc-card" style="--ac:#116466;">
+          <img src="images/pic1.jpg" alt="Wedding Expo 2026">
+          <div class="sc-card-content">
+            <h3>Wedding Expo 2026</h3>
+            <div class="price">₹499 <span>/ pass</span></div>
+            <span class="view-btn">Explore <i class="fas fa-arrow-right"></i></span>
+          </div>
+        </div>
+      </a>
+
+      <a href="corporate-networking.html" class="sc-card-link">
+        <div class="sc-card" style="--ac:#f59e0b;">
+          <img src="images/pic2.jpg" alt="Corporate Networking">
+          <div class="sc-card-content">
+            <h3>Corporate Networking</h3>
+            <div class="price">₹299 <span>/ seat</span></div>
+            <span class="view-btn">Explore <i class="fas fa-arrow-right"></i></span>
+          </div>
+        </div>
+      </a>
+
+      <a href="dj-fest.html" class="sc-card-link">
+        <div class="sc-card" style="--ac:#10b981;">
+          <img src="images/pic3.jpg" alt="DJ Music Fest">
+          <div class="sc-card-content">
+            <h3>DJ Music Fest</h3>
+            <div class="price">₹699 <span>/ pass</span></div>
+            <span class="view-btn">Explore <i class="fas fa-arrow-right"></i></span>
+          </div>
+        </div>
+      </a>
+
+      <a href="startup-&-innovation-summit.html" class="sc-card-link">
+        <div class="sc-card" style="--ac:#ef4444;">
+          <img src="images/pic4.jpg" alt="Startup Summit">
+          <div class="sc-card-content">
+            <h3>Startup Summit</h3>
+            <div class="price">₹199 <span>/ entry</span></div>
+            <span class="view-btn">Explore <i class="fas fa-arrow-right"></i></span>
+          </div>
+        </div>
+      </a>
+
+      <a href="college-fest.html" class="sc-card-link">
+        <div class="sc-card" style="--ac:#D9B08C;">
+          <img src="images/pic5.jpg" alt="College Fest">
+          <div class="sc-card-content">
+            <h3>College Fest</h3>
+            <div class="price">₹149 <span>/ pass</span></div>
+            <span class="view-btn">Explore <i class="fas fa-arrow-right"></i></span>
+          </div>
+        </div>
+      </a>
+
+      <a href="food-carnival.html" class="sc-card-link">
+        <div class="sc-card" style="--ac:#ec4899;">
+          <img src="images/pic6.jpg" alt="Food Carnival">
+          <div class="sc-card-content">
+            <h3>Food Carnival</h3>
+            <div class="price">₹99 <span>/ entry</span></div>
+            <span class="view-btn">Explore <i class="fas fa-arrow-right"></i></span>
+          </div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+
+  <button id="nextBtn" class="nav-btn" aria-label="Next"><i class="fas fa-chevron-right"></i></button>
+</div>
+
+<!-- Progress bar -->
+<div class="ev-progress">
+  <div class="ev-progress-fill" id="progFill"></div>
+</div>
+
+<!-- Keyboard hint -->
+<p class="key-hint"><kbd>←</kbd> &nbsp; Use arrow keys to navigate &nbsp; <kbd>→</kbd></p>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+
+    <div class="footer-top">
+
+      <div class="footer-col">
+        <a href="index.html" class="logo">
+          <img src="your-logo.png" alt="logo">
+          <span>EVENTHUB</span>
+        </a>
+
+        <p class="footer-desc">
+          Plan smarter, celebrate better â€” Eventhub.
+        </p>
+
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>QUICK LINKS</h4>
+        <a href="events.html">Events</a>
+        <a href="packages.html">Packages</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contact.html">Contact</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>CONTACT</h4>
+        <p><i class="fas fa-phone"></i> +91 93071 77701</p>
+        <p><i class="fas fa-envelope"></i> eventhub@gmail.com</p>
+        <p><i class="fas fa-map-marker-alt"></i> Goa, India</p>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; Esham Chari And Vishnu Parab&ndash;Eventhub 2026. All Rights Reserved.</p>
+      <a href="#" id="backToTop">&#8593; Back to top</a>
+    </div>
+
+  </footer>
+
+<audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+(function () {
+  /* ── Sidebar ── */
+  window.openSidebar  = () => document.getElementById('sidebar').style.right = '0';
+  window.closeSidebar = () => document.getElementById('sidebar').style.right = '-250px';
+
+  /* ── Music persistence ── */
+  const music = document.getElementById('bgMusic');
+  if (localStorage.getItem('musicPlaying') === 'true') {
+    music.currentTime = parseFloat(localStorage.getItem('musicTime')) || 0;
+    music.play().catch(() => {});
+  }
+  document.addEventListener('click', () => {
+    if (music.paused) { music.play(); localStorage.setItem('musicPlaying', 'true'); }
+  }, { once: true });
+  window.addEventListener('beforeunload', () => {
+    localStorage.setItem('musicPlaying', String(!music.paused));
+    localStorage.setItem('musicTime', music.currentTime);
+  });
+
+  /* ── Carousel ── */
+  const track    = document.getElementById('scTrack');
+  const wrap     = document.querySelector('.sc-wrap');
+  const progFill = document.getElementById('progFill');
+  if (!track) return;
+
+  const CARD_W  = 360;   // px — matches CSS width
+  const GAP     = 30;    // px — matches CSS gap
+  const STEP    = CARD_W + GAP;
+  const DELAY   = 3500;  // autoplay ms
+
+  /* Clone first + last for infinite illusion */
+  const origItems = Array.from(track.querySelectorAll('.sc-card-link'));
+  const N = origItems.length;
+  track.appendChild(origItems[0].cloneNode(true));
+  track.insertBefore(origItems[N - 1].cloneNode(true), origItems[0]);
+
+  const items = Array.from(track.querySelectorAll('.sc-card-link'));
+  let idx = 1; // real first card
+
+  /* Position track without animation */
+  function posTrack(animate) {
+    const containerW = track.parentElement.offsetWidth;
+    const offset     = (containerW - CARD_W) / 2;
+    const x          = -(idx * STEP) + offset;
+    track.style.transition = animate
+      ? 'transform .55s cubic-bezier(.25,1,.5,1)'
+      : 'none';
+    track.style.transform  = `translateX(${x}px)`;
+    items.forEach((el, i) =>
+      el.querySelector('.sc-card').classList.toggle('active', i === idx));
+  }
+
+  /* Infinite-loop boundary fix after transition */
+  track.addEventListener('transitionend', () => {
+    if (idx === items.length - 1) { idx = 1;   posTrack(false); }
+    if (idx === 0)                { idx = N;   posTrack(false); }
+  });
+
+  function next() { idx++; posTrack(true); progReset(); }
+  function prev() { idx--; posTrack(true); progReset(); }
+
+  /* ── Progress bar ── */
+  let progVal = 0;
+  let progTid = null;
+  function progReset() {
+    progVal = 0;
+    if (progFill) progFill.style.width = '0%';
+  }
+  function progTick() {
+    progVal += 100 / (DELAY / 50);
+    if (progFill) progFill.style.width = Math.min(progVal, 100) + '%';
+  }
+
+  /* ── Autoplay ── */
+  let autoTid = null;
+  function startAuto() {
+    clearInterval(autoTid); clearInterval(progTid);
+    autoTid = setInterval(next, DELAY);
+    progTid = setInterval(progTick, 50);
+  }
+  function stopAuto() {
+    clearInterval(autoTid); clearInterval(progTid);
+  }
+
+  wrap.addEventListener('mouseenter', stopAuto);
+  wrap.addEventListener('mouseleave', startAuto);
+
+  /* ── Nav buttons ── */
+  document.getElementById('prevBtn').addEventListener('click', () => { prev(); startAuto(); });
+  document.getElementById('nextBtn').addEventListener('click', () => { next(); startAuto(); });
+
+  /* ── Keyboard (no lag: no blocking flag) ── */
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { next(); startAuto(); }
+    if (e.key === 'ArrowLeft')  { prev(); startAuto(); }
+  });
+
+  /* ── Touch swipe ── */
+  let tx = 0;
+  track.addEventListener('touchstart', e => { tx = e.touches[0].clientX; stopAuto(); }, { passive: true });
+  track.addEventListener('touchend',   e => {
+    const dx = e.changedTouches[0].clientX - tx;
+    if (dx < -50) next();
+    if (dx >  50) prev();
+    startAuto();
+  }, { passive: true });
+
+  /* ── Click side cards ── */
+  items.forEach((el, i) => {
+    el.addEventListener('click', e => {
+      if (i !== idx) { e.preventDefault(); idx = i; posTrack(true); progReset(); startAuto(); }
+    });
+  });
+
+  /* ── Init ── */
+  window.addEventListener('load', () => { posTrack(false); startAuto(); });
+  window.addEventListener('resize', () => posTrack(false));
+})();
+</script>
+</body>
+</html>

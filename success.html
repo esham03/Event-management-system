@@ -1,0 +1,271 @@
+﻿<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <title>Booking Confirmed – EventHub</title>
+  <link rel="stylesheet" href="datastyle.css?v=2">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- html2pdf for auto ticket download -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <style>
+    /* ---- Ticket PDF template (hidden on screen) ---- */
+    #ticket-pdf {
+      display: none;
+      font-family: 'Poppins', sans-serif;
+      width: 700px;
+      background: #ffffff;
+      color: #111;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid #e5e7eb;
+    }
+    .ticket-header {
+      background: linear-gradient(135deg, #D9B08C, #116466);
+      color: white;
+      padding: 30px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .ticket-header h1 { font-size: 28px; margin: 0; }
+    .ticket-header p  { font-size: 13px; margin: 4px 0 0; opacity: 0.85; }
+    .ticket-badge {
+      background: rgba(255,255,255,0.2);
+      border: 2px solid rgba(255,255,255,0.5);
+      border-radius: 50px;
+      padding: 6px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+    .ticket-body { padding: 30px 40px; }
+    .ticket-body h2 { font-size: 22px; color: #D9B08C; margin-bottom: 20px; }
+    .ticket-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid #f3f4f6;
+      font-size: 15px;
+    }
+    .ticket-row:last-child { border-bottom: none; }
+    .ticket-label { color: #8aada7; font-weight: 500; }
+    .ticket-value { font-weight: 600; color: #111827; }
+    .ticket-total {
+      margin-top: 20px;
+      background: linear-gradient(135deg, rgba(217,176,140,0.08), rgba(17,100,102,0.08));
+      border: 1px solid rgba(217,176,140,0.2);
+      border-radius: 12px;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 20px;
+      font-weight: 700;
+    }
+    .ticket-total span:last-child { color: #D9B08C; }
+    .ticket-footer {
+      background: #f9fafb;
+      padding: 20px 40px;
+      text-align: center;
+      font-size: 12px;
+      color: #a8c5be;
+      border-top: 1px dashed #e5e7eb;
+    }
+    .ticket-id {
+      font-size: 11px;
+      letter-spacing: 1px;
+      color: #a8c5be;
+      margin-top: 5px;
+    }
+
+    /* ---- Download progress toast ---- */
+    #download-toast {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(17,100,102,0.15);
+      border: 1px solid rgba(17,100,102,0.4);
+      backdrop-filter: blur(15px);
+      color: #fff;
+      padding: 14px 28px;
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: 600;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: opacity 0.4s ease;
+    }
+    #download-toast .toast-spinner {
+      width: 18px; height: 18px;
+      border: 2px solid rgba(255,255,255,0.2);
+      border-top-color: #116466;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      display: inline-block;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ---- Manual download button (shows after auto-download) ---- */
+    .download-btn {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      margin-top: 15px;
+      padding: 12px 28px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 50px;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .download-btn:hover {
+      background: rgba(17,100,102,0.2);
+      border-color: #116466;
+    }
+  </style>
+</head>
+
+<body class="premium-success-page">
+  <div class="premium-glow-success"></div>
+
+  <!-- Download Progress Toast -->
+  <div id="download-toast">
+    <span class="toast-spinner"></span>
+    Preparing your ticket PDF…
+  </div>
+
+  <div class="premium-container">
+    <div class="success-icon">
+      <svg class="checkmark-premium" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+        <circle class="checkmark__circle_p" cx="26" cy="26" r="25" fill="none" />
+        <path class="checkmark__check_p" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8" />
+      </svg>
+    </div>
+    <h2 style="margin-bottom: 5px;">Booking Confirmed!</h2>
+    <p style="font-size: 18px; color: #e5e7eb; margin-bottom: 20px;">Your payment was successfully processed.</p>
+
+    <div style="background: rgba(255, 255, 255, 0.03); padding: 15px 20px; border-radius: 12px; margin-bottom: 15px; border: 1px solid rgba(255,255,255,0.05); box-shadow: inset 0 2px 10px rgba(0,0,0,0.2);">
+      <p style="margin-bottom: 8px; color: #D1E8E2; font-size: 15px;">Thank you for choosing <strong style="color: #116466;">EventHub</strong>.</p>
+      <p style="margin-bottom: 0; color: #a8c5be; font-size: 14px;">Your ticket has been downloaded automatically. Check your Downloads folder.</p>
+    </div>
+
+    <!-- Manual re-download button (shown after auto-download completes) -->
+    <button class="download-btn" id="redownload-btn" onclick="generateTicket()">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+      Download Ticket Again
+    </button>
+
+    <button class="premium-btn" onclick="window.location.href='index.html'" style="margin-top:15px;">
+      <svg class="sparkle-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: text-bottom;">
+        <path d="M12 2l3 6 6 1-4.5 5L18 21l-6-3.5L6 21l1.5-7L3 9l6-1z" />
+      </svg>
+      Return to Home
+    </button>
+  </div>
+
+  <!-- ===== HIDDEN TICKET TEMPLATE (rendered to PDF) ===== -->
+  <div id="ticket-pdf">
+    <div class="ticket-header">
+      <div>
+        <h1>🎟 EventHub</h1>
+        <p>Official Event Ticket</p>
+      </div>
+      <div class="ticket-badge">✔ CONFIRMED</div>
+    </div>
+    <div class="ticket-body">
+      <h2 id="t-event-title">Event Ticket</h2>
+      <div class="ticket-row"><span class="ticket-label">Name</span><span class="ticket-value" id="t-name">—</span></div>
+      <div class="ticket-row"><span class="ticket-label">Email</span><span class="ticket-value" id="t-email">—</span></div>
+      <div class="ticket-row"><span class="ticket-label">Phone</span><span class="ticket-value" id="t-phone">—</span></div>
+      <div class="ticket-row"><span class="ticket-label">Event / Package</span><span class="ticket-value" id="t-event">—</span></div>
+      <div class="ticket-row"><span class="ticket-label">Number of Tickets</span><span class="ticket-value" id="t-qty">—</span></div>
+      <div class="ticket-row"><span class="ticket-label">Booking Date</span><span class="ticket-value" id="t-date">—</span></div>
+      <div class="ticket-total">
+        <span>Total Amount Paid</span>
+        <span id="t-total">₹0</span>
+      </div>
+    </div>
+    <div class="ticket-footer">
+      <p>Please present this ticket at the venue entrance. Valid for the stated event and guests only.</p>
+      <p class="ticket-id" id="t-id">Booking Reference: #——</p>
+      <p style="margin-top:6px;">EventHub • Goa, India • eventhub@gmail.com • +91 93071 77701</p>
+    </div>
+  </div>
+
+  <script>
+    // ===== READ URL PARAMS (passed from waiting.html or booking) =====
+    const p = new URLSearchParams(window.location.search);
+    const bookingId  = p.get('id')    || localStorage.getItem('lastBookingId')    || 'N/A';
+    const bookingName  = p.get('name')  || localStorage.getItem('lastBookingName')  || 'Guest';
+    const bookingEmail = p.get('email') || localStorage.getItem('lastBookingEmail') || '—';
+    const bookingPhone = p.get('phone') || localStorage.getItem('lastBookingPhone') || '—';
+    const bookingEvent = p.get('event') || localStorage.getItem('lastBookingEvent') || 'EventHub Event';
+    const bookingQty   = p.get('qty')   || localStorage.getItem('lastBookingQty')   || '1';
+    const bookingTotal = p.get('total') || localStorage.getItem('lastBookingTotal') || '0';
+
+    // ===== FILL TICKET TEMPLATE =====
+    document.getElementById('t-name').textContent        = bookingName;
+    document.getElementById('t-email').textContent       = bookingEmail;
+    document.getElementById('t-phone').textContent       = bookingPhone;
+    document.getElementById('t-event').textContent       = bookingEvent;
+    document.getElementById('t-event-title').textContent = bookingEvent;
+    document.getElementById('t-qty').textContent         = bookingQty + ' ticket(s)';
+    document.getElementById('t-total').textContent       = '₹' + bookingTotal;
+    document.getElementById('t-id').textContent          = 'Booking Reference: #' + bookingId;
+    document.getElementById('t-date').textContent        = new Date().toLocaleDateString('en-IN', {
+      day: 'numeric', month: 'long', year: 'numeric'
+    });
+
+    // ===== AUTO PDF DOWNLOAD =====
+    function generateTicket() {
+      const toast = document.getElementById('download-toast');
+      toast.style.opacity = '1';
+      toast.style.display = 'flex';
+      toast.innerHTML = '<span class="toast-spinner"></span> Preparing your ticket PDF…';
+
+      const el = document.getElementById('ticket-pdf');
+      el.style.display = 'block';
+
+      const opt = {
+        margin:       [10, 10, 10, 10],
+        filename:     'EventHub-Ticket-' + bookingId + '.pdf',
+        image:        { type: 'jpeg', quality: 0.98 },
+        html2canvas:  { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
+        jsPDF:        { unit: 'mm', format: 'a5', orientation: 'landscape' }
+      };
+
+      html2pdf().set(opt).from(el).save().then(() => {
+        el.style.display = 'none';
+        toast.innerHTML = '✓ Ticket Downloaded!';
+        toast.style.background = 'rgba(16,185,129,0.15)';
+        toast.style.borderColor = 'rgba(16,185,129,0.4)';
+
+        // show re-download button
+        const btn = document.getElementById('redownload-btn');
+        btn.style.display = 'inline-flex';
+
+        setTimeout(() => { toast.style.opacity = '0'; setTimeout(() => toast.style.display = 'none', 500); }, 2500);
+      }).catch(() => {
+        el.style.display = 'none';
+        toast.innerHTML = '⚠ Auto-download failed. Click "Download Again".';
+        document.getElementById('redownload-btn').style.display = 'inline-flex';
+        setTimeout(() => { toast.style.opacity = '0'; setTimeout(() => toast.style.display = 'none', 500); }, 3000);
+      });
+    }
+
+    // ===== TRIGGER ON PAGE LOAD (after a short delay for animation) =====
+    window.addEventListener('load', () => {
+      setTimeout(generateTicket, 1800); // wait for checkmark animation
+    });
+  </script>
+
+</body>
+
+</html>

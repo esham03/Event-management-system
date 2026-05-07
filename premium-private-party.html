@@ -1,0 +1,113 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Premium Private Party | EventHub</title>
+  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root{--ac:#ec4899;} body{background:#0f1714;padding:0;margin:0;}
+    .pkg-hero{position:relative;min-height:480px;display:flex;align-items:flex-end;background:url('images/premium-private-party.jpg') center/cover no-repeat;overflow:hidden;}
+    .pkg-hero::before{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(15,23,20,.25),rgba(15,23,20,.95));}
+    .pkg-hero-content{position:relative;z-index:2;max-width:1200px;margin:0 auto;width:100%;padding:40px 40px 50px;}
+    .tier-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:30px;margin-bottom:16px;background:rgba(236,72,153,.15);border:1px solid rgba(236,72,153,.4);color:var(--ac);font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;}
+    .pkg-hero-content h1{font-size:clamp(32px,5vw,52px);font-weight:800;color:#fff;line-height:1.15;margin-bottom:14px;}
+    .pkg-hero-content p{color:#a8c5be;font-size:17px;max-width:620px;line-height:1.7;}
+    .stats-strip{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;padding:30px 40px;}
+    .stat-card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-top:2px solid var(--ac);border-radius:16px;padding:22px 18px;text-align:center;transition:transform .3s;}
+    .stat-card:hover{transform:translateY(-4px);}
+    .stat-card i{font-size:22px;color:var(--ac);margin-bottom:10px;display:block;}
+    .stat-card .val{font-size:20px;font-weight:700;color:#fff;margin-bottom:4px;}
+    .stat-card .lbl{font-size:12px;color:#8aada7;letter-spacing:1px;text-transform:uppercase;}
+    .pkg-body{max-width:1200px;margin:0 auto;padding:10px 40px 60px;}
+    .pkg-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:10px;}
+    .pkg-section h2{font-size:20px;font-weight:700;color:#fff;margin-bottom:18px;display:flex;align-items:center;gap:10px;}
+    .feat-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;}
+    .feat-list li{display:flex;align-items:flex-start;gap:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:14px 16px;color:#D1E8E2;font-size:15px;line-height:1.4;transition:all .3s;}
+    .feat-list li:hover{background:rgba(255,255,255,.06);border-color:rgba(236,72,153,.25);}
+    .icon{color:var(--ac);margin-top:1px;flex-shrink:0;} .x-icon{color:#ef4444;flex-shrink:0;margin-top:1px;}
+    .pkg-cta{margin-top:40px;padding:40px;background:linear-gradient(135deg,rgba(236,72,153,.1),rgba(217,176,140,.08));border:1px solid rgba(236,72,153,.25);border-radius:24px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;}
+    .pkg-cta-text h3{font-size:26px;font-weight:700;color:#fff;margin-bottom:8px;}
+    .pkg-cta-text p{color:#a8c5be;font-size:15px;}
+    .pkg-cta-price{font-size:40px;font-weight:800;color:var(--ac);}
+    .pkg-cta-price span{font-size:16px;color:#8aada7;font-weight:400;}
+    .cta-btns{display:flex;gap:14px;flex-wrap:wrap;}
+    .cta-btn-primary{display:inline-flex;align-items:center;gap:10px;padding:14px 32px;border-radius:30px;background:linear-gradient(135deg,#D9B08C,var(--ac));color:#fff;font-weight:700;font-size:15px;text-decoration:none;box-shadow:0 8px 25px rgba(236,72,153,.35);transition:all .3s;}
+    .cta-btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 35px rgba(236,72,153,.55);}
+    .cta-btn-secondary{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;border-radius:30px;border:1px solid rgba(255,255,255,.15);color:#fff;font-weight:600;font-size:15px;text-decoration:none;transition:all .3s;}
+    .cta-btn-secondary:hover{border-color:var(--ac);color:var(--ac);}
+    @media(max-width:768px){.pkg-hero-content{padding:30px 20px 40px;}.stats-strip,.pkg-body{padding:20px;}.pkg-grid{grid-template-columns:1fr;}.pkg-cta{flex-direction:column;align-items:flex-start;}}
+  </style>
+</head>
+<body>
+<header class="top-header">
+  <a href="index.html" class="logo"><img src="your-logo.png" alt="logo"><span>EVENTHUB</span></a>
+  <div class="center-btn"><a href="booking-ticket.html" class="btn-primary">BOOK PACKAGE</a></div>
+  <div class="menu-icon" onclick="openSidebar()">☰</div>
+</header>
+<div id="sidebar" class="sidebar">
+  <span class="close-btn" onclick="closeSidebar()">×</span>
+  <a href="index.html">Home</a><a href="events.html">Events</a>
+  <a href="packages.html">Packages</a><a href="gallery.html">Gallery</a>
+  <a href="booking-ticket.html">Booking</a><a href="contact.html">Contact</a>
+</div>
+<section class="pkg-hero">
+  <div class="pkg-hero-content">
+    <a href="packages.html" style="display:inline-flex;align-items:center;gap:6px;color:#8aada7;text-decoration:none;font-size:13px;margin-bottom:16px;"><i class="fas fa-arrow-left"></i> Back to Packages</a>
+    <div class="tier-badge"><i class="fas fa-crown"></i> Private Party · Premium</div>
+    <h1>Premium Private Party</h1>
+    <p>A full luxury party experience with live band, gourmet catering, premium cocktail bar, and cinematic coverage.</p>
+  </div>
+</section>
+<div class="stats-strip">
+  <div class="stat-card"><i class="fas fa-tag"></i><div class="val">₹2,00,000</div><div class="lbl">Starting Price</div></div>
+  <div class="stat-card"><i class="fas fa-users"></i><div class="val">300+</div><div class="lbl">Guests</div></div>
+  <div class="stat-card"><i class="fas fa-clock"></i><div class="val">6–8 Hours</div><div class="lbl">Duration</div></div>
+  <div class="stat-card"><i class="fas fa-gem"></i><div class="val">Premium Venue</div><div class="lbl">Venue Type</div></div>
+  <div class="stat-card"><i class="fas fa-user-tie"></i><div class="val">8–10 Staff</div><div class="lbl">Support Team</div></div>
+</div>
+<div class="pkg-body">
+  <div class="pkg-grid">
+    <div class="pkg-section">
+      <h2><i class="fas fa-check-circle" style="color:#ec4899;"></i> What's Included</h2>
+      <ul class="feat-list">
+        <li><i class="fas fa-check icon"></i>Luxury themed decor &amp; floral installations</li>
+        <li><i class="fas fa-check icon"></i>DJ + live band performance</li>
+        <li><i class="fas fa-check icon"></i>Gourmet buffet catering (veg &amp; non-veg)</li>
+        <li><i class="fas fa-check icon"></i>Premium cocktail &amp; mocktail bar</li>
+        <li><i class="fas fa-check icon"></i>Cinematic photography &amp; videography</li>
+        <li><i class="fas fa-check icon"></i>Professional anchor &amp; MC</li>
+        <li><i class="fas fa-check icon"></i>Luxury lounge &amp; seating setup</li>
+        <li><i class="fas fa-check icon"></i>Custom entry experience &amp; welcome arch</li>
+        <li><i class="fas fa-check icon"></i>Full event management team</li>
+      </ul>
+    </div>
+    <div class="pkg-section">
+      <h2><i class="fas fa-times-circle" style="color:#ef4444;"></i> Not Included</h2>
+      <ul class="feat-list">
+        <li><i class="fas fa-times x-icon"></i>Celebrity artist booking fees</li>
+        <li><i class="fas fa-times x-icon"></i>Destination travel &amp; accommodation</li>
+        <li><i class="fas fa-times x-icon"></i>Fireworks &amp; pyrotechnics (add-on)</li>
+      </ul>
+    </div>
+  </div>
+  <div class="pkg-cta">
+    <div class="pkg-cta-text"><h3>The Ultimate Party Experience</h3><p>Go all out with our most exclusive private party package.</p></div>
+    <div class="pkg-cta-price">₹2,00,000 <span>/ event</span></div>
+    <div class="cta-btns">
+      <a href="booking-ticket.html" class="cta-btn-primary"><i class="fas fa-calendar-check"></i> Book Now</a>
+      <a href="contact.html" class="cta-btn-secondary"><i class="fas fa-phone"></i> Enquire</a>
+    </div>
+  </div>
+</div>
+<audio id="bgMusic" loop><source src="music.mp3" type="audio/mpeg"></audio>
+<script>
+  function openSidebar(){document.getElementById('sidebar').style.right='0';}
+  function closeSidebar(){document.getElementById('sidebar').style.right='-250px';}
+  const m=document.getElementById('bgMusic');
+  if(localStorage.getItem('musicPlaying')==='true'){m.currentTime=parseFloat(localStorage.getItem('musicTime'))||0;m.play().catch(()=>{});}
+  document.addEventListener('click',()=>{if(m.paused){m.play();localStorage.setItem('musicPlaying','true');}},{once:true});
+  window.addEventListener('beforeunload',()=>{localStorage.setItem('musicPlaying',String(!m.paused));localStorage.setItem('musicTime',m.currentTime);});
+</script>
+
+</body></html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Login - EventHub</title>
+
+<link rel="stylesheet" href="style.css">
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+
+<body class="auth-body">
+
+<!-- HEADER -->
+<div class="auth-header">
+  <img src="your-logo.png">
+  <span>EVENTHUB</span>
+</div>
+
+<!-- CARD -->
+<div class="auth-card">
+
+  <h2>Welcome <span>Back</span></h2>
+  <p>Login to continue</p>
+
+  <form action="login.php" method="POST">
+
+    <div class="input-group">
+      <input type="email" name="email" placeholder="Email" required>
+    </div>
+
+    <div class="input-group">
+      <input type="password" id="password" name="password" placeholder="Password" required>
+      <span class="toggle-pass">👁</span>
+    </div>
+
+    <button class="auth-btn">Login →</button>
+
+  </form>
+
+  <div class="auth-footer">
+    Don’t have an account? <a href="signup.html">Sign Up</a>
+  </div>
+
+</div>
+
+<script>
+// Fade
+$(".auth-card").hide().fadeIn(800);
+
+// Toggle Password
+$(".toggle-pass").click(function(){
+  let input=$("#password");
+
+  if(input.attr("type")==="password"){
+    input.attr("type","text");
+    $(this).text("🙈");
+  }else{
+    input.attr("type","password");
+    $(this).text("👁");
+  }
+});
+</script>
+
+</body>
+</html>
